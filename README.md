@@ -84,8 +84,8 @@ gradle assembleDebug
 ### 2. Panduan Setup Pertama Kali
 ```bash
 # 1. Clone repositori ini
-git clone https://github.com/acehcoindev/Pendeteksi-makanan-halal-AI.git
-cd Pendeteksi-makanan-halal-AI
+git clone https://github.com/acehcoindev/Pendeteksi-makanan-halal-AI---versi-Rudal-Iran-1.git
+cd Pendeteksi-makanan-halal-AI---versi-Rudal-Iran-1
 
 # 2. Salin berkas konfigurasi lingkungan
 cp .env.example .env
