@@ -94,6 +94,12 @@ cp .env.example .env
 
 # 4. Ambil semua paket dependensi Flutter
 flutter pub get
+
+# 5. [Penting untuk CI/CD seperti CircleCI / GitHub Actions]
+# Berikan izin eksekusi pada skrip Gradle Wrapper agar tidak terjadi error 'Permission Denied'
+chmod +x ./gradlew
+chmod +x android/gradlew
+git update-index --chmod=+x android/gradlew gradlew 2>/dev/null || true
 ```
 
 ### 3. Menjalankan & Mem-build Aplikasi

@@ -216,51 +216,50 @@ class _WebcamScreenState extends State<WebcamScreen> {
       }
 
       // 3. Jalankan analisis Gemini untuk menghasilkan gizi, resep, sertifikasi halal
-      var scannedFood = await widget.geminiService.scanAndAnalyzeImage(
+      final initialFood = await widget.geminiService.scanAndAnalyzeImage(
         imagePath: imagePath,
         labelName: label,
         confidence: confidence,
         modelLoaded: widget.classifierService.isLoaded,
       );
 
-      if (scannedFood != null) {
+      if (initialFood != null) {
+        ScannedFood validFood = initialFood;
         // 4. Panggil MealDB API menggunakan nama makanan dari LiteRT
         try {
           final mealDbService = MealDBService();
           final mealDbRecipe = await mealDbService.fetchRecipe(label);
           
-          scannedFood = ScannedFood(
-            id: scannedFood.id,
-            name: scannedFood.name,
-            confidence: scannedFood.confidence,
-            imagePath: scannedFood.imagePath,
-            timestamp: scannedFood.timestamp,
-            scientificName: scannedFood.scientificName,
-            origin: scannedFood.origin,
-            healthAnalysis: scannedFood.healthAnalysis,
-            healthTips: scannedFood.healthTips,
-            halalStatus: scannedFood.halalStatus,
-            halalReason: scannedFood.halalReason,
-            suggestedRestaurants: scannedFood.suggestedRestaurants,
-            calories: scannedFood.calories,
-            carbs: scannedFood.carbs,
-            fat: scannedFood.fat,
-            fiber: scannedFood.fiber,
-            protein: scannedFood.protein,
+          validFood = ScannedFood(
+            id: initialFood.id,
+            name: initialFood.name,
+            confidence: initialFood.confidence,
+            imagePath: initialFood.imagePath,
+            timestamp: initialFood.timestamp,
+            scientificName: initialFood.scientificName,
+            origin: initialFood.origin,
+            healthAnalysis: initialFood.healthAnalysis,
+            healthTips: initialFood.healthTips,
+            halalStatus: initialFood.halalStatus,
+            halalReason: initialFood.halalReason,
+            suggestedRestaurants: initialFood.suggestedRestaurants,
+            calories: initialFood.calories,
+            carbs: initialFood.carbs,
+            fat: initialFood.fat,
+            fiber: initialFood.fiber,
+            protein: initialFood.protein,
             hasRecipe: mealDbRecipe['hasRecipe'] ?? false,
             recipeTitle: mealDbRecipe['title'] ?? label,
             recipeThumb: mealDbRecipe['thumb'] ?? '',
             recipeIngredients: mealDbRecipe['ingredients'] ?? '',
             recipeInstructions: mealDbRecipe['instructions'] ?? '',
-            isSimulated: scannedFood.isSimulated,
-            tfliteModelLoaded: scannedFood.tfliteModelLoaded,
-            isFavorite: scannedFood.isFavorite,
+            isSimulated: initialFood.isSimulated,
+            tfliteModelLoaded: initialFood.tfliteModelLoaded,
+            isFavorite: initialFood.isFavorite,
           );
         } catch (recipeErr) {
           debugPrint("⚠️ Gagal mengambil resep dari MealDB: $recipeErr");
         }
-
-        final ScannedFood validFood = scannedFood!;
 
         // Simpan ke riwayat utama di HomeScreen
         widget.onResultAnalyzed(validFood);

@@ -57,7 +57,7 @@ class FoodRecognizerApp extends StatelessWidget {
         ),
 
         // Kostumisasi style global untuk card & button
-        cardTheme: CardThemeData(
+        cardTheme: CardTheme(
           color: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
